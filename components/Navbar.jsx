@@ -15,9 +15,9 @@ const titleVariants = {
 };
 
 const Navbar = () => {
-  const arr = ["Home", "Services", "My Works", "About Me"];
+  const arr = ["Home", "My Works", "About Me", "Contact"];
   return (
-    <div className="fixed bg-transparent top-0 w-full bg-[#1A1A1A]">
+    <div className="fixed bg-transparent top-0 w-full bg-[#1A1A1A] z-50">
       <div className="h-[100px] flex justify-between items-center max-w-screen-xl px-6">
         <motion.div
           variants={titleVariants}
@@ -34,29 +34,26 @@ const Navbar = () => {
           </motion.span>
         </motion.div>
         <div className="md:flex hidden gap-12 items-center uppercase">
-          {arr.map((array, key) => (
-            <Link
-              href={`/${array.toLowerCase().replace(/ /g, "-")}`}
-              key={key}
-              className="text-[#c8c8c8] text-sm hover:text-green-500"
-            >
-              <motion.div
+          {arr.map((array, key) => {
+            const sectionMap = {
+              "Home": "#home",
+              "My Works": "#projects",
+              "Contact": "#contact",
+              "About Me": "#about"
+            };
+            return (
+              <Link
+                href={sectionMap[array]}
+                key={key}
+                className="text-[#c8c8c8] text-sm hover:text-green-500"
               >
-                <span className="hover-underline">{array}</span>
-              </motion.div>
-            </Link>
-          ))}
-          <motion.button
-            whileHover={{
-              scale: 1.1,
-              textShadow: "0px 0px 0px rgb(255,255,255)",
-              boxShadow: "0px 0px 0px rgb(255,255,255)",
-            }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="px-4 py-2 bg-green-600 rounded-3xl text-white font-semibold"
-          >
-            <Link href="/">Contact Me</Link>
-          </motion.button>
+                <motion.div>
+                  <span className="hover-underline">{array}</span>
+                </motion.div>
+              </Link>
+            );
+          })}
+
         </div>
       </div>
     </div>
